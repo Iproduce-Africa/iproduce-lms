@@ -1,0 +1,197 @@
+@import "tailwindcss";
+
+@theme inline {
+  --color-surface: #f9f9f8;
+  --color-surface-dim: #d9dad9;
+  --color-surface-bright: #f9f9f8;
+  --color-surface-container-lowest: #ffffff;
+  --color-surface-container-low: #f3f4f3;
+  --color-surface-container: #edeeed;
+  --color-surface-container-high: #e7e8e7;
+  --color-surface-container-highest: #e1e3e2;
+  --color-on-surface: #191c1c;
+  --color-on-surface-variant: #42493e;
+  --color-inverse-surface: #2e3131;
+  --color-inverse-on-surface: #f0f1f0;
+  --color-outline: #72796e;
+  --color-outline-variant: #c2c9bb;
+  --color-surface-tint: #3b6934;
+  --color-primary: #154212;
+  --color-on-primary: #ffffff;
+  --color-primary-container: #2d5a27;
+  --color-on-primary-container: #9dd090;
+  --color-inverse-primary: #a1d494;
+  --color-secondary: #006e1c;
+  --color-on-secondary: #ffffff;
+  --color-secondary-container: #91f78e;
+  --color-on-secondary-container: #00731e;
+  --color-tertiary: #735c00;
+  --color-on-tertiary: #ffffff;
+  --color-tertiary-container: #cca730;
+  --color-on-tertiary-container: #4f3d00;
+  --color-tertiary-fixed: #ffe088;
+  --color-tertiary-fixed-dim: #e9c349;
+  --color-primary-fixed: #bcf0ae;
+  --color-error: #ba1a1a;
+  --color-on-error: #ffffff;
+  --color-error-container: #ffdad6;
+  --color-on-error-container: #93000a;
+  --color-background: #f9f9f8;
+  --color-on-background: #191c1c;
+  --color-surface-variant: #e1e3e2;
+  --color-input-fill: #f0f2f0;
+  --color-card-border: #e8ebe8;
+
+  --font-sans: var(--font-inter);
+
+  --shadow-card: 0px 4px 20px rgba(45, 90, 39, 0.05);
+  --shadow-card-hover: 0px 12px 32px rgba(45, 90, 39, 0.1);
+  --shadow-modal: 0px 20px 48px rgba(0, 0, 0, 0.12);
+
+  --motion-duration-fast: 150ms;
+  --motion-duration-normal: 300ms;
+  --motion-duration-slow: 500ms;
+  --motion-easing-standard: cubic-bezier(0.4, 0, 0.2, 1);
+  --motion-easing-emphasized: cubic-bezier(0.2, 0, 0, 1);
+
+  --radius-sm: 0.25rem;
+  --radius-DEFAULT: 0.5rem;
+  --radius-md: 0.75rem;
+  --radius-lg: 1rem;
+  --radius-xl: 1.5rem;
+  --radius-2xl: 1.5rem;
+  --radius-full: 9999px;
+}
+
+body {
+  background: var(--color-background);
+  color: var(--color-on-background);
+  font-family: var(--font-inter), system-ui, sans-serif;
+}
+
+@keyframes heartbeat {
+  0%,
+  100% {
+    transform: scale(1);
+  }
+  14% {
+    transform: scale(1.06);
+  }
+  28% {
+    transform: scale(1);
+  }
+  42% {
+    transform: scale(1.06);
+  }
+  70% {
+    transform: scale(1);
+  }
+}
+
+.animate-heartbeat {
+  animation: heartbeat 1.25s ease-in-out infinite;
+  transform-origin: center;
+}
+
+@keyframes chat-bubble-float {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-5px);
+  }
+}
+
+@keyframes chat-bubble-ring {
+  0% {
+    transform: scale(1);
+    opacity: 0.45;
+  }
+  70% {
+    transform: scale(1.45);
+    opacity: 0;
+  }
+  100% {
+    transform: scale(1.45);
+    opacity: 0;
+  }
+}
+
+.animate-chat-bubble {
+  animation: chat-bubble-float 2.8s ease-in-out infinite;
+}
+
+.animate-chat-bubble-ring {
+  animation: chat-bubble-ring 2.4s ease-out infinite;
+}
+
+/* Settings → Preferences → "Reduce motion": disable animation across the
+   learner experience. */
+[data-reduce-motion="true"],
+[data-reduce-motion="true"] *,
+[data-reduce-motion="true"] *::before,
+[data-reduce-motion="true"] *::after {
+  transition-duration: 0.01ms !important;
+  animation-duration: 0.01ms !important;
+  animation-iteration-count: 1 !important;
+  scroll-behavior: auto !important;
+}
+
+/* Settings → Preferences → "High contrast mode": strengthen secondary text
+   and borders for readability. */
+[data-high-contrast="true"] {
+  --color-on-surface-variant: #191c1c;
+  --color-outline: #42493e;
+  --color-outline-variant: #72796e;
+  --color-card-border: #b3bab0;
+}
+
+@layer utilities {
+  .card-interactive {
+    transition:
+      transform var(--motion-duration-normal) var(--motion-easing-standard),
+      box-shadow var(--motion-duration-normal) var(--motion-easing-standard),
+      border-color var(--motion-duration-normal) var(--motion-easing-standard);
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    .card-interactive:hover {
+      transform: translateY(-4px);
+      box-shadow: var(--shadow-card-hover);
+    }
+
+    .card-interactive:active {
+      transform: translateY(-1px);
+    }
+  }
+
+  .card-media-zoom {
+    transition: transform var(--motion-duration-normal) var(--motion-easing-standard);
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    .group:hover .card-media-zoom {
+      transform: scale(1.04);
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .card-interactive,
+    .card-media-zoom {
+      transition: none;
+    }
+
+    .card-interactive:hover,
+    .card-interactive:active,
+    .group:hover .card-media-zoom {
+      transform: none;
+    }
+
+    .animate-heartbeat,
+    .animate-chat-bubble,
+    .animate-chat-bubble-ring {
+      animation: none;
+    }
+  }
+}
